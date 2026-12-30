@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CPU Simulator Lab JS — Simulator CPU Interaktif</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page" id="beranda">
+    <div class="announcement">Produk Project-Based Learning Arsitektur dan Organisasi Komputer — <a href="#simulator">coba simulatornya</a></div>
+    <nav class="topnav" aria-label="Navigasi utama">
+      <a class="brand" href="#beranda"><span class="brand-mark">CPU</span><span>CPU Simulator Lab</span></a>
+      <div class="nav-links">
+        <a class="active" href="#beranda">Home</a>
+        <a href="#simulator">Simulator</a>
+        <a href="#belajar">Learn</a>
+        <a href="#tentang">About</a>
+        <a href="#sitemap">Sitemap</a>
+        <span class="nav-divider" aria-hidden="true"></span>
+      </div>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Ganti tema tampilan" aria-label="Tema terang">☀</button>
+    </nav>
+
+    <header class="hero-section">
+      <div>
+        <div class="eyebrow">Project-Based Learning • Arsitektur dan Organisasi Komputer</div>
+        <h1>Lihat Cara <span>CPU Bekerja</span><br>Secara Visual</h1>
+        <p class="subtitle">
+          Platform pembelajaran visual untuk memahami cara kerja mikroprosesor: tulis program assembly,
+          jalankan tahap demi tahap, lalu amati Program Counter, Control Unit, register, ALU, flag,
+          MAR, MDR, dan memori 256 byte.
+        </p>
+        <div class="hero-actions">
+          <a class="btn green" href="#simulator">▶ Launch Simulator</a>
+          <a class="btn secondary" href="#belajar">Start Learning</a>
+        </div>
+        <div class="trust-row"><span>Editor assembly</span><span>Memori 256 byte</span><span>Mode presentasi</span></div>
+      </div>
+      <aside class="live-demo" aria-label="Pratinjau simulator CPU">
+        <div class="live-demo-head"><strong>CPU Simulator Lab</strong><span class="live-status">Live preview</span></div>
+        <div class="demo-phases"><span>FETCH</span><span>DECODE</span><span>EXECUTE</span><span>WRITEBACK</span></div>
+        <div class="demo-grid">
+          <div class="demo-box"><small>Program Counter</small><strong id="previewPc">0</strong><div class="demo-memory"><i class="on"></i><i></i><i></i><i></i><i class="cyan"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="demo-box"><small>Control Unit</small><strong>ALU</strong><p class="hint">Register R0–R7<br>Flag Z • N • C</p></div>
+          <div class="demo-box"><small>Output</small><strong id="previewOutput">—</strong><p class="hint">MAR • MDR<br>Memori 256 byte</p></div>
+        </div>
+        <div class="demo-foot"><span>Reva • Kevin • Idham</span><span>Teknik Informatika UNIPMA</span></div>
+      </aside>
+    </header>
+
+
+    <section class="marketing stats-grid" aria-label="Ringkasan simulator">
+      <article class="stat-card"><div class="dot-visual"></div><strong>8</strong><h3>Register Umum</h3><p>R0 sampai R7 untuk menyimpan data sementara di dalam CPU.</p></article>
+      <article class="stat-card"><div class="dot-visual"></div><strong>256</strong><h3>Byte Memori</h3><p>Alamat 0 sampai 255 untuk praktik LOAD dan STORE.</p></article>
+      <article class="stat-card"><div class="dot-visual"></div><strong>4</strong><h3>Tahap Instruksi</h3><p>Fetch, Decode, Execute, dan Writeback terlihat satu per satu.</p></article>
+      <article class="stat-card"><div class="dot-visual"></div><strong>4</strong><h3>Program Contoh</h3><p>Penjumlahan, loop, Fibonacci, dan pencarian nilai maksimum.</p></article>
+    </section>
+
+    <section class="marketing how-section">
+      <div class="section-head"><h2>Cara Kerjanya</h2><p>Tiga langkah sederhana untuk mengubah kode assembly menjadi proses CPU yang dapat diamati.</p></div>
+      <div class="how-grid">
+        <div class="step-list">
+          <button class="step-card active" type="button" data-how="write"><span class="step-no">1</span><span><h3>Tulis atau pilih program</h3><p>Gunakan editor assembly atau mulai dari empat program contoh.</p></span></button>
+          <button class="step-card" type="button" data-how="assemble"><span class="step-no">2</span><span><h3>Rakit dan muat</h3><p>Program diperiksa lalu dimasukkan ke memori instruksi.</p></span></button>
+          <button class="step-card" type="button" data-how="run"><span class="step-no">3</span><span><h3>Jalankan dan amati</h3><p>Ikuti datapath, register, flag, memori, konsol, dan metrik.</p></span></button>
+        </div>
+        <div class="how-preview">
+          <pre id="howPreviewCode">MOV R1, #15
+MOV R2, #27
+ADD R1, R2
+STORE [20], R1
+OUT R1
+HALT</pre>
+          <p id="howPreviewText">Program contoh menunjukkan penjumlahan dan penyimpanan hasil ke memori.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="modes-section">
+      <div class="section-head"><h2>Dua Mode Penggunaan</h2><p>Pilih tampilan yang sesuai dengan kebutuhan belajar atau presentasi.</p></div>
+      <div class="modes-grid">
+        <article class="mode-card featured"><div class="icon">◉</div><h3>Mode Pemula</h3><p>Panduan langkah dan penjelasan berada di sisi kiri agar alur belajar lebih terarah.</p><ul><li>Kartu panduan demo</li><li>Penjelasan tahap</li><li>Kalimat presentasi</li></ul><a class="module-start" href="#simulator" data-set-mode="beginner">Gunakan Mode Pemula →</a></article>
+        <article class="mode-card"><div class="icon">▦</div><h3>Mode Lanjutan</h3><p>Editor dan diagram CPU tampil berdampingan untuk eksplorasi yang lebih bebas.</p><ul><li>Editor dan datapath sejajar</li><li>Register dan jejak eksekusi</li><li>Memori 256 byte dan metrik</li></ul><a class="module-start" href="#simulator" data-set-mode="advanced">Gunakan Mode Lanjutan →</a></article>
+      </div>
+    </section>
+    <section class="feature-grid" aria-label="Fitur utama">
+      <article class="feature-card">
+        <div class="icon">▦</div>
+        <h2>Simulator CPU Visual</h2>
+        <p>Lihat PC, IR, Control Unit, register, ALU, MAR, MDR, dan memori bekerja dalam satu diagram datapath.</p>
+      </article>
+      <article class="feature-card">
+        <div class="icon">↻</div>
+        <h2>Siklus Instruksi</h2>
+        <p>Ikuti Fetch, Decode, Execute, dan Writeback satu tahap demi satu tahap atau jalankan secara otomatis.</p>
+      </article>
+      <article class="feature-card">
+        <div class="icon">&lt;/&gt;</div>
+        <h2>Editor Assembly</h2>
+        <p>Pilih empat program contoh atau tulis assembly sendiri, rakit programnya, lalu periksa hasil dan metrik eksekusi.</p>
+      </article>
+      <article class="feature-card"><div class="icon">▤</div><h2>Memori 256 Byte</h2><p>Periksa setiap alamat, cari alamat tertentu, dan lihat sel yang diakses atau berubah.</p></article>
+      <article class="feature-card"><div class="icon">≣</div><h2>Konsol &amp; Jejak</h2><p>Riwayat Fetch sampai Writeback tercatat agar proses dapat ditelusuri kembali.</p></article>
+      <article class="feature-card"><div class="icon">◔</div><h2>Metrik Eksekusi</h2><p>Hitung cycle, operasi ALU, akses memori, lompatan, dan output program.</p></article>
+    </section>
+    <div class="pill-row"><span>Fetch–Decode–Execute–Writeback</span><span>Register 8-bit</span><span>MAR &amp; MDR</span><span>Flag Z/N/C</span><span>Offline</span><span>Mode Presentasi</span></div>
+    <section class="final-cta">
+      <h2>Siap melihat CPU bekerja?</h2>
+      <p>Buka simulator, pilih program contoh, lalu jalankan satu tahap demi satu tahap untuk melihat perjalanan instruksi di dalam CPU.</p>
+      <a class="btn green" href="#simulator">▶ Launch Simulator</a>
+    </section>
+
+    <div class="simulator-shell">
+    <div class="section-head" id="simulator">
+      <h2>Simulator</h2>
+      <p>Ruang kerja interaktif untuk merakit assembly, menjalankan CPU, memeriksa memori dan konsol, serta membaca metrik eksekusi.</p>
+    </div>
+
+    <nav class="toolbar" aria-label="Kontrol simulator">
+      <div class="mode-segment" aria-label="Mode simulator">
+        <button type="button" data-mode="beginner">Pemula</button>
+        <button class="active" type="button" data-mode="advanced">Lanjutan</button>
+      </div>
+      <span class="toolbar-status" id="toolbarStatus">Siap</span>
+      <label for="presetSelect">Program contoh</label>
+      <select id="presetSelect">
+        <option value="add">1. Penjumlahan &amp; Memori</option>
+        <option value="multiply">2. Perkalian dengan Loop</option>
+        <option value="fibonacci">3. Deret Fibonacci</option>
+        <option value="maximum">4. Mencari Nilai Maksimum</option>
+      </select>
+      <button class="btn secondary" id="assembleBtn" type="button">Rakit &amp; Muat</button>
+      <button class="btn amber" id="stepBtn" type="button">Langkah Berikutnya →</button>
+      <button class="btn green" id="runBtn" type="button">▶ Jalankan</button>
+      <button class="btn danger" id="resetBtn" type="button">Reset</button>
+      <div class="speed-box">
+        <label for="speedRange">Kecepatan</label>
+        <input id="speedRange" type="range" min="250" max="1800" step="50" value="1150">
+        <span id="speedLabel">1x</span>
+      </div>
+      <div class="spacer"></div>
+      <button class="btn secondary" id="backBtn" type="button">← Langkah Mundur</button>
+      <button class="btn secondary" id="tourBtn" type="button">Tur Panduan</button>
+      <button class="btn secondary" id="soundBtn" type="button" aria-pressed="false">Suara: Mati</button>
+      <button class="btn secondary" id="presentationBtn" type="button">Mode Presentasi</button>
+    </nav>
+
+    <div class="workspace-tabs" role="tablist" aria-label="Tampilan ruang kerja simulator">
+      <button class="tab-btn active" type="button" data-view="overview">Ringkasan</button>
+      <button class="tab-btn" type="button" data-view="memory">Memori</button>
+      <button class="tab-btn" type="button" data-view="console">Konsol</button>
+      <button class="tab-btn" type="button" data-view="metrics">Metrik</button>
+    </div>
+
+    <section class="sim-progress" aria-label="Progres eksekusi">
+      <div class="sim-progress-head"><span>Progres program</span><span id="simProgressText">0 instruksi selesai</span></div>
+      <div class="sim-progress-track"><div class="sim-progress-fill" id="simProgressFill"></div></div>
+    </section>
+
+    <main class="layout">
+      <aside class="beginner-rail" aria-label="Panduan mode pemula">
+        <div class="rail-card"><h3>Panduan Langkah</h3><p>1. Pilih program contoh.<br>2. Klik Rakit &amp; Muat.<br>3. Klik Langkah Berikutnya empat kali untuk satu instruksi.<br>4. Amati komponen yang menyala.</p></div>
+        <div class="rail-card"><h3>Yang Perlu Diperhatikan</h3><ul><li>PC menunjukkan alamat instruksi.</li><li>IR menyimpan instruksi aktif.</li><li>ALU melakukan operasi.</li><li>Flag menentukan lompatan.</li></ul></div>
+        <div class="rail-card"><h3>Bantuan Presentasi</h3><p>Kotak penjelasan di bawah datapath menyediakan kalimat yang dapat diucapkan pada setiap tahap.</p></div>
+      </aside>
+      <section class="panel editor-panel" aria-labelledby="editorTitle">
+        <div class="panel-head">
+          <div>
+            <h2 id="editorTitle">Program Assembly</h2>
+            <p>Tulis instruksi, lalu klik <strong>Rakit &amp; Muat</strong>. Warna syntax, breakpoint, dan penyimpanan otomatis aktif.</p>
+          </div>
+          <span class="badge" id="statusBadge">Siap</span>
+        </div>
+        <div class="panel-body">
+          <div class="editor-tabs" aria-label="Tab editor">
+            <button class="editor-tab active" type="button" data-editor-tab="code">Kode</button>
+            <button class="editor-tab" type="button" data-editor-tab="examples">Contoh</button>
+            <button class="editor-tab" type="button" data-editor-tab="help">Bantuan</button>
+            <button class="editor-tab" type="button" data-editor-tab="isa">ISA</button>
+          </div>
+          <label class="sr-only" for="codeEditor">Editor program assembly</label>
+          <div class="code-wrap">
+            <div class="line-numbers" id="lineNumbers" aria-hidden="true">1</div>
+            <div class="code-editor-stack">
+              <pre class="syntax-layer" id="syntaxLayer" aria-hidden="true"></pre>
+              <textarea id="codeEditor" spellcheck="false"></textarea>
+            </div>
+          </div>
+          <p class="hint">
+            Contoh: <code>MOV R1, #15</code>, <code>ADD R1, R2</code>,
+            <code>STORE [20], R1</code>, dan <code>JNZ LOOP</code>.
+            Tombol panah kanan juga dapat digunakan untuk melangkah.
+          </p>
+          <div class="error" id="errorBox" role="alert"></div>
+        </div>
+      </section>
+
+      <section class="panel instruction-panel" aria-label="Memori instruksi">
+        <div class="panel-head">
+          <div>
+            <h2>Memori Instruksi</h2>
+            <p>Klik baris instruksi untuk memasang atau melepas breakpoint.</p>
+          </div>
+          <span class="badge amber" id="programBadge">0 instruksi</span>
+        </div>
+        <div class="panel-body">
+          <div class="program-list" id="programList"></div>
+        </div>
+      </section>
+
+      <section class="panel datapath-panel" aria-labelledby="datapathTitle">
+        <div class="panel-head">
+          <div>
+            <h2 id="datapathTitle">Visualisasi Datapath CPU</h2>
+            <p>Komponen yang sedang bekerja akan menyala kuning. Nilai yang baru berubah menyala hijau.</p>
+          </div>
+          <span class="badge green" id="phaseBadge">Belum mulai</span>
+        </div>
+        <div class="panel-body">
+          <div class="metrics">
+            <div class="metric"><span>Clock Cycle</span><strong id="cycleValue">0</strong></div>
+            <div class="metric"><span>Instruksi Selesai</span><strong id="instructionValue">0</strong></div>
+            <div class="metric"><span>Program Counter</span><strong id="pcMetric">0</strong></div>
+            <div class="metric"><span>Output</span><strong id="outputValue">—</strong></div>
+          </div>
+
+          <div class="phases" aria-label="Tahap siklus instruksi">
+            <div class="phase" id="phase-fetch">FETCH<small>ambil instruksi</small></div>
+            <div class="phase" id="phase-decode">DECODE<small>terjemahkan</small></div>
+            <div class="phase" id="phase-execute">EXECUTE<small>kerjakan</small></div>
+            <div class="phase" id="phase-writeback">WRITEBACK<small>simpan hasil</small></div>
+          </div>
+
+          <div class="datapath" aria-label="Diagram jalur data CPU">
+            <svg class="flow-layer" id="flowLayer" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <article class="component" id="comp-pc">
+              <h3>Program Counter</h3>
+              <div class="big" id="pcValue">0</div>
+              <p>Alamat instruksi berikutnya.</p>
+            </article>
+            <div class="arrow" id="arrow-pc-memory">→</div>
+            <article class="component" id="comp-imemory">
+              <h3>Instruction Memory</h3>
+              <div class="big" id="instructionAtPc">—</div>
+              <p>Program assembly yang telah dirakit.</p>
+            </article>
+            <div class="arrow" id="arrow-memory-ir">→</div>
+            <article class="component" id="comp-ir">
+              <h3>Instruction Register</h3>
+              <div class="big" id="irValue">—</div>
+              <p>Instruksi yang sedang diproses.</p>
+            </article>
+
+            <article class="component wide" id="comp-control">
+              <h3>Control Unit</h3>
+              <div class="big" id="controlValue">Menunggu instruksi</div>
+              <p>Sinyal kendali yang dihasilkan pada tahap decode.</p>
+              <div class="control-grid" id="signalGrid"></div>
+            </article>
+
+            <div class="wide lower-grid">
+              <article class="component" id="comp-regfile">
+                <h3>Register File</h3>
+                <div class="big">R0–R7</div>
+                <p>Penyimpanan cepat di dalam CPU.</p>
+              </article>
+              <article class="component" id="comp-alu">
+                <h3>ALU</h3>
+                <div class="big" id="aluValue">—</div>
+                <p>Operasi aritmetika dan logika.</p>
+              </article>
+              <article class="component" id="comp-mar">
+                <h3>MAR</h3>
+                <div class="big" id="marValue">—</div>
+                <p>Memory Address Register: alamat yang diakses.</p>
+              </article>
+              <article class="component" id="comp-mdr">
+                <h3>MDR</h3>
+                <div class="big" id="mdrValue">—</div>
+                <p>Memory Data Register: data yang dipindahkan.</p>
+              </article>
+              <article class="component" id="comp-dmemory">
+                <h3>Data Memory</h3>
+                <div class="big" id="memoryAccessValue">—</div>
+                <p>Memori data 256 byte.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="decoded" aria-label="Hasil decode instruksi">
+            <div><span>Opcode</span><strong id="decodedOpcode">—</strong></div>
+            <div><span>Tujuan</span><strong id="decodedDest">—</strong></div>
+            <div><span>Sumber</span><strong id="decodedSource">—</strong></div>
+            <div><span>Immediate / Alamat</span><strong id="decodedImmediate">—</strong></div>
+          </div>
+
+          <div class="flow-caption" id="flowCaption">Paket data akan bergerak mengikuti jalur yang aktif pada setiap tahap instruksi.</div>
+          <div class="legend-row"><span>Ungu: komponen aktif</span><span>Hijau: nilai berubah</span><span>Cyan: akses memori</span><span>Kuning: tahap/flag penting</span></div>
+          <section class="explain" aria-live="polite">
+            <h3 id="explanationTitle">Siap untuk demonstrasi</h3>
+            <p id="explanationText">
+              Pilih program contoh, klik Rakit &amp; Muat, lalu gunakan Langkah Berikutnya untuk menjelaskan
+              perjalanan satu instruksi dari memori sampai hasilnya disimpan.
+            </p>
+            <div class="presenter">
+              <strong>Kalimat presentasi:</strong>
+              <span id="presenterText">“Simulator ini membuat proses internal CPU yang abstrak menjadi terlihat dan dapat diikuti tahap demi tahap.”</span>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <div class="right-column">
+        <section class="panel view-panel register-panel" data-views="overview" aria-labelledby="registerTitle">
+          <div class="panel-head">
+            <div>
+              <h2 id="registerTitle">Register &amp; Flag</h2>
+              <p>Delapan register umum 8-bit.</p>
+            </div>
+            <span class="badge">8-bit</span>
+          </div>
+          <div class="panel-body">
+            <div class="register-grid" id="registerGrid"></div>
+            <div class="flags">
+              <div class="flag" id="flagZ"><strong>0</strong><span>ZERO (Z)</span></div>
+              <div class="flag" id="flagN"><strong>0</strong><span>NEGATIVE (N)</span></div>
+              <div class="flag" id="flagC"><strong>0</strong><span>CARRY (C)</span></div>
+            </div>
+            <p class="hint">
+              Flag Z bernilai 1 jika hasil operasi nol. Flag ini dipakai instruksi lompat bersyarat seperti JZ dan JNZ.
+            </p>
+          </div>
+        </section>
+
+        <section class="panel view-panel memory-panel" data-views="overview memory" aria-labelledby="memoryTitle">
+          <div class="panel-head">
+            <div>
+              <h2 id="memoryTitle">Memori Data</h2>
+              <p>256 byte memori, alamat 0–255.</p>
+            </div>
+            <span class="badge amber">256 byte</span>
+          </div>
+          <div class="panel-body">
+            <div class="memory-tools">
+              <input id="memorySearch" type="number" min="0" max="255" placeholder="Alamat 0–255" aria-label="Cari alamat memori">
+              <button class="btn secondary" id="memoryGo" type="button">Cari</button>
+              <label><input id="memoryShowAll" type="checkbox" checked> Tampilkan semua</label>
+            </div>
+            <div class="memory-grid" id="memoryGrid"></div>
+            <p class="hint">
+              Data awal untuk contoh nilai maksimum: alamat 20=15, 21=42, 22=8, dan 23=27.
+            </p>
+          </div>
+        </section>
+
+        <section class="panel view-panel log-panel" data-views="overview console" aria-labelledby="logTitle">
+          <div class="panel-head">
+            <div>
+              <h2 id="logTitle">Yang Berubah &amp; Jejak Eksekusi</h2>
+              <p>Riwayat tahap yang sudah dijalankan.</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="log" id="logList"></div>
+          </div>
+        </section>
+
+        <section class="panel view-panel metrics-panel view-hidden" data-views="metrics" aria-labelledby="metricsTitle">
+          <div class="panel-head">
+            <div>
+              <h2 id="metricsTitle">Metrik Eksekusi</h2>
+              <p>Ringkasan aktivitas CPU selama program berjalan.</p>
+            </div>
+            <span class="badge green">Live</span>
+          </div>
+          <div class="panel-body">
+            <div class="metrics-list">
+              <div><span>Clock Cycle</span><strong id="metricCycles">0</strong></div>
+              <div><span>Instruksi Selesai</span><strong id="metricInstructions">0</strong></div>
+              <div><span>Operasi ALU</span><strong id="metricAlu">0</strong></div>
+              <div><span>Output</span><strong id="metricOutputs">0</strong></div>
+              <div><span>Baca Memori</span><strong id="metricReads">0</strong></div>
+              <div><span>Tulis Memori</span><strong id="metricWrites">0</strong></div>
+              <div><span>Lompatan Diambil</span><strong id="metricBranchesTaken">0</strong></div>
+              <div><span>Lompatan Dilewati</span><strong id="metricBranchesSkipped">0</strong></div>
+            </div>
+            <canvas id="metricsChart" width="720" height="260" aria-label="Grafik metrik eksekusi"></canvas>
+            <p class="hint">Grafik dan metrik diperbarui pada tahap Writeback, ketika hasil instruksi benar-benar disimpan.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+    </div>
+
+    <section class="bottom">
+      <details class="panel">
+        <summary>Daftar Instruksi yang Didukung</summary>
+        <div class="details-body">
+          <div class="isa-grid">
+            <div><code>MOV R1, #10</code><br>Isi R1 dengan nilai 10.</div>
+            <div><code>MOV R1, R2</code><br>Salin isi R2 ke R1.</div>
+            <div><code>ADD R1, R2</code><br>R1 = R1 + R2.</div>
+            <div><code>SUB R1, R2</code><br>R1 = R1 − R2.</div>
+            <div><code>AND / OR / XOR</code><br>Operasi logika bit.</div>
+            <div><code>INC R1</code> / <code>DEC R1</code><br>Tambah atau kurangi satu.</div>
+            <div><code>LOAD R1, [20]</code><br>Ambil data dari memori alamat 20.</div>
+            <div><code>STORE [20], R1</code><br>Simpan R1 ke memori alamat 20.</div>
+            <div><code>CMP R1, R2</code><br>Bandingkan dan ubah flag.</div>
+            <div><code>JMP / JZ / JNZ</code><br>Lompat ke label.</div>
+            <div><code>JG / JGE / JL / JLE</code><br>Lompat berdasarkan hasil CMP.</div>
+            <div><code>OUT R1</code> / <code>HALT</code><br>Tampilkan output / berhenti.</div>
+          </div>
+          <p>
+            Label ditulis dengan titik dua, misalnya <code>LOOP: ADD R1, R3</code>.
+            Register yang tersedia adalah R0 sampai R7 dan setiap nilai disimpan dalam 8 bit (0–255).
+          </p>
+        </div>
+      </details>
+
+      <details class="panel" open>
+        <summary>Panduan Presentasi Singkat</summary>
+        <div class="details-body">
+          <h3>Urutan demo yang disarankan</h3>
+          <ol>
+            <li>Pilih <strong>Penjumlahan &amp; Memori</strong>, lalu klik Rakit &amp; Muat.</li>
+            <li>Klik Langkah Berikutnya sambil menjelaskan Fetch, Decode, Execute, dan Writeback.</li>
+            <li>Tunjukkan perubahan R1, R2, hasil ALU, flag, dan memori alamat 20.</li>
+            <li>Ganti ke <strong>Perkalian dengan Loop</strong> untuk menunjukkan DEC, flag Z, dan JNZ.</li>
+            <li>Terakhir, jalankan otomatis dan simpulkan bahwa web membuat proses CPU terlihat.</li>
+          </ol>
+          <h3>Kalimat pembuka</h3>
+          <p>
+            “Web ini adalah simulator CPU sederhana. Pengguna dapat menulis program assembly,
+            menjalankannya tahap demi tahap, dan mengamati perubahan Program Counter, register,
+            ALU, flag, serta memori.”
+          </p>
+          <h3>Antisipasi pertanyaan</h3>
+          <ul>
+            <li><strong>Apa fungsi PC?</strong> Menyimpan alamat instruksi berikutnya.</li>
+            <li><strong>Apa beda register dan memori?</strong> Register berada di CPU dan sangat cepat; memori menampung data lebih banyak.</li>
+            <li><strong>Apa fungsi ALU?</strong> Melakukan operasi aritmetika dan logika.</li>
+            <li><strong>Apa keterbatasannya?</strong> ISA sederhana 8-bit dan belum memodelkan pipeline atau cache secara rinci.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <section class="learn-section" id="belajar">
+      <div class="learn-hero">
+        <div>
+          <div class="eyebrow">Kurikulum Arsitektur CPU</div>
+          <h2>Belajar dari Bit sampai Datapath</h2>
+          <p>Ikuti enam modul singkat, lalu praktikkan setiap konsep langsung pada simulator. Centang modul yang sudah dipahami untuk melihat progres belajar.</p>
+          <p><strong>6 modul</strong> • 18 topik • praktik simulator • mode presentasi</p>
+          <div class="hero-actions"><a class="btn green" href="#simulator">Mulai Praktik</a><a class="btn secondary" href="#modul-belajar">Lihat Modul</a></div>
+        </div>
+        <div class="learn-progress">
+          <strong>Progres belajar: <span id="learnProgressText">0 dari 6 modul</span></strong>
+          <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="learnProgressFill"></div></div>
+          <div class="progress-squares" id="progressSquares"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="hint">Kotak ungu menunjukkan modul yang sudah dicentang sebagai dipahami.</p>
+        </div>
+      </div>
+      <div class="section-head" id="modul-belajar"><h2>Pilih Jalur Belajar</h2><p>Saring modul berdasarkan topik yang ingin dipelajari.</p></div>
+      <div class="route-filters" aria-label="Filter modul belajar">
+        <button class="route-filter active" type="button" data-filter="all">Semua</button>
+        <button class="route-filter" type="button" data-filter="dasar">Dasar</button>
+        <button class="route-filter" type="button" data-filter="cpu">CPU</button>
+        <button class="route-filter" type="button" data-filter="assembly">Assembly</button>
+        <button class="route-filter" type="button" data-filter="algoritma">Algoritma</button>
+        <button class="route-filter" type="button" data-filter="lanjutan">Lanjutan</button>
+      </div>
+      <div class="learn-grid">
+        <article class="learn-card" data-category="dasar">
+          <div class="module-top"><span class="module-no">Modul 01</span><span class="duration">±20 menit</span></div><h3>Dasar Komputasi</h3>
+          <p>Memahami bit, byte, bilangan biner, heksadesimal, dan cara komputer menyimpan data.</p>
+          <ul><li>Bit dan byte</li><li>Biner dan heksadesimal</li><li>Representasi nilai 8-bit</li></ul>
+          <a class="module-start" href="#simulator">Mulai praktik →</a><label class="learn-check"><input class="learn-check-input" type="checkbox"> Sudah dipahami</label>
+        </article>
+        <article class="learn-card" data-category="cpu">
+          <div class="module-top"><span class="module-no">Modul 02</span><span class="duration">±35 menit</span></div><h3>Di Dalam CPU</h3>
+          <p>Mengenal PC, IR, Control Unit, register, ALU, flag, MAR, dan MDR.</p>
+          <ul><li>Komponen utama CPU</li><li>Datapath</li><li>Sinyal kendali</li></ul>
+          <a class="module-start" href="#simulator">Mulai praktik →</a><label class="learn-check"><input class="learn-check-input" type="checkbox"> Sudah dipahami</label>
+        </article>
+        <article class="learn-card" data-category="assembly">
+          <div class="module-top"><span class="module-no">Modul 03</span><span class="duration">±40 menit</span></div><h3>Assembly &amp; Kode Mesin</h3>
+          <p>Membaca opcode, operand, immediate, label, dan kode mesin sederhana.</p>
+          <ul><li>MOV, ADD, dan SUB</li><li>LOAD dan STORE</li><li>Label dan komentar</li></ul>
+          <a class="module-start" href="#simulator">Mulai praktik →</a><label class="learn-check"><input class="learn-check-input" type="checkbox"> Sudah dipahami</label>
+        </article>
+        <article class="learn-card" data-category="algoritma">
+          <div class="module-top"><span class="module-no">Modul 04</span><span class="duration">±45 menit</span></div><h3>Alur Kontrol &amp; Algoritma</h3>
+          <p>Menggunakan CMP, flag, lompatan bersyarat, dan perulangan untuk membuat algoritma.</p>
+          <ul><li>Perbandingan</li><li>Loop dengan JNZ</li><li>Fibonacci dan nilai maksimum</li></ul>
+          <a class="module-start" href="#simulator">Mulai praktik →</a><label class="learn-check"><input class="learn-check-input" type="checkbox"> Sudah dipahami</label>
+        </article>
+        <article class="learn-card" data-category="lanjutan">
+          <div class="module-top"><span class="module-no">Modul 05</span><span class="duration">±35 menit</span></div><h3>Arsitektur Lanjutan</h3>
+          <p>Menghubungkan simulator sederhana dengan konsep pipeline, cache, dan hierarki memori.</p>
+          <ul><li>Pipeline</li><li>Cache</li><li>Hierarki memori</li></ul>
+          <a class="module-start" href="#simulator">Mulai praktik →</a><label class="learn-check"><input class="learn-check-input" type="checkbox"> Sudah dipahami</label>
+        </article>
+        <article class="learn-card" data-category="lanjutan">
+          <div class="module-top"><span class="module-no">Modul 06</span><span class="duration">±25 menit</span></div><h3>Penerapan Nyata</h3>
+          <p>Melihat bagaimana prinsip CPU digunakan pada komputer, ponsel, dan sistem tertanam.</p>
+          <ul><li>Prosesor modern</li><li>Sistem tertanam</li><li>Efisiensi dan kinerja</li></ul>
+          <a class="module-start" href="#simulator">Mulai praktik →</a><label class="learn-check"><input class="learn-check-input" type="checkbox"> Sudah dipahami</label>
+        </article>
+      </div>
+    </section>
+
+
+      <section class="quiz-card" aria-labelledby="quizTitle">
+        <div class="section-head">
+          <h2 id="quizTitle">Kuis Cepat CPU</h2>
+          <p>Jawab lima soal berikut untuk memeriksa pemahamanmu. Skor diperbarui langsung oleh JavaScript.</p>
+        </div>
+        <div id="quizList"></div>
+        <div class="quiz-result" id="quizResult">Skor: 0 dari 5</div>
+      </section>
+    <section class="about-section" id="tentang">
+      <div class="section-head">
+        <h2>Tentang Proyek</h2>
+        <p>CPU Simulator Lab dikembangkan sebagai produk Project-Based Learning untuk mata kuliah Arsitektur dan Organisasi Komputer.</p>
+      </div>
+      <div class="about-grid">
+        <article class="about-card">
+          <h3>Tujuan pembelajaran</h3>
+          <p>Web ini membantu mahasiswa melihat hubungan antara instruksi assembly, siklus instruksi, register, ALU, flag, dan memori. Proses yang biasanya abstrak ditampilkan sebagai diagram interaktif yang dapat dijalankan tahap demi tahap.</p>
+          <ul>
+            <li>Editor assembly dan empat program contoh.</li>
+            <li>Visualisasi Fetch–Decode–Execute–Writeback.</li>
+            <li>Memori data 256 byte, konsol, dan metrik eksekusi.</li>
+            <li>Mode presentasi untuk demonstrasi di kelas.</li>
+          </ul>
+        </article>
+        <article class="about-card">
+          <h3>Kelompok pengembang</h3>
+          <ul>
+            <li>Muhammad Reva Ardya W.P.K — 2505101002</li>
+            <li>Kevin Arfiana — 2505101018</li>
+            <li>Idham Wira Adinata — 2505101023</li>
+          </ul>
+          <p>Program Studi Sarjana Teknik Informatika, Universitas PGRI Madiun.</p>
+          <p>Teknologi: HTML, CSS, dan JavaScript dalam satu file yang dapat dibuka langsung di browser.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer id="sitemap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="#beranda"><span class="brand-mark">CPU</span><span>CPU Simulator Lab</span></a>
+          <p>Platform pembelajaran visual untuk memahami arsitektur dan organisasi komputer melalui simulasi interaktif.</p>
+          <p>Reva • Kevin • Idham<br>Teknik Informatika, Universitas PGRI Madiun</p>
+        </div>
+        <div><h3>Simulate</h3><a href="#simulator">Simulator</a><a href="#simulator">Program Contoh</a><a href="#simulator">Memori 256 Byte</a><a href="#simulator">Metrik Eksekusi</a></div>
+        <div><h3>Learn</h3><a href="#belajar">Kurikulum</a><a href="#modul-belajar">Modul Belajar</a><a href="#belajar">Progres</a><a href="#tentang">Tentang Proyek</a></div>
+        <div><h3>Project</h3><a href="#tentang">Kelompok</a><a href="#tentang">Tujuan</a><a href="#beranda">Beranda</a><a href="#sitemap">Sitemap</a></div>
+      </div>
+      <div class="footer-bottom"><span>CPU Simulator Lab — Project-Based Learning AORKOM</span><span>Versi JavaScript • Dapat dibuka offline</span></div>
+    </footer>
+  </div>
+  <div class="tour-overlay" id="tourOverlay" hidden>
+    <div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+      <span class="tour-step" id="tourStep">Langkah 1 dari 5</span>
+      <h2 id="tourTitle">Tur Panduan</h2>
+      <p id="tourText"></p>
+      <div class="tour-actions">
+        <button class="btn secondary" id="tourClose" type="button">Tutup</button>
+        <button class="btn green" id="tourNext" type="button">Berikutnya →</button>
+      </div>
+    </div>
+  </div>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+  <script src="script.js" defer></script>
+</body>
+</html>
